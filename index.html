@@ -35,7 +35,6 @@ header h1 {
 }
 
 header span {
-  color: white;
   font-size: 13px;
 }
 
@@ -120,21 +119,48 @@ nav a {
   border: 1px solid #16c784;
   border-radius: 12px;
   text-align: center;
-  padding: 20px;
+  padding: 15px;
 }
 
-.video iframe {
+.video-screen {
   width: 100%;
-  max-width: 600px;
-  height: 250px;
-  border: 0;
+  background: #000;
   border-radius: 12px;
-  background: black;
+  overflow: hidden;
+}
+
+.video-screen video {
+  display: block;
+  width: 100%;
+  max-height: 350px;
+  background: #000;
 }
 
 .video p {
   color: #aaa;
   margin: 12px 0;
+}
+
+.video-status {
+  background: #14243a;
+  color: #16c784 !important;
+  padding: 12px;
+  border-radius: 8px;
+}
+
+.stream-input {
+  width: 100%;
+  padding: 13px;
+  border: 1px solid #16c784;
+  border-radius: 8px;
+  background: #14243a;
+  color: white;
+  margin-top: 12px;
+  font-size: 14px;
+}
+
+.stream-input::placeholder {
+  color: #aaa;
 }
 
 .official-link {
@@ -148,7 +174,7 @@ nav a {
 }
 
 .green {
-  background: #00c853;
+  background: #00a84f;
 }
 
 .blue {
@@ -176,6 +202,10 @@ button {
   font-weight: bold;
   color: white;
   cursor: pointer;
+}
+
+.stop-button {
+  background: #d32f2f;
 }
 
 footer {
@@ -242,37 +272,70 @@ footer {
 </section>
 
 <section class="section" id="direct">
-  <h2>📺 Regarder un match</h2>
+  <h2>📺 EDGARD LIVE - LECTEUR VIDÉO</h2>
 
   <div class="video" id="lecteur">
-    <div>
-      <p>📺 LECTEUR VIDÉO EDGARD LIVE</p>
 
-      <iframe
-        id="videoPlayer"
-        src=""
-        allowfullscreen>
-      </iframe>
+    <div style="width:100%;">
 
-      <p>Choisis ton diffuseur officiel :</p>
+      <p style="color:#16c784;font-weight:bold;">
+        ● ESPACE VIDÉO EN DIRECT
+      </p>
 
-      <a class="official-link green"
-         href="https://www.newworldtv.com/"
-         target="_blank"
-         rel="noopener noreferrer">
-        SITE OFFICIEL NEW WORLD TV
-      </a>
+      <p class="video-status" id="videoStatus">
+        Aucune diffusion disponible actuellement.
+      </p>
 
-      <a class="official-link blue"
-         href="https://www.canalplus-afrique.com/"
-         target="_blank"
-         rel="noopener noreferrer">
-        SITE OFFICIEL CANAL+ AFRIQUE
-      </a>
+      <div class="video-screen">
+        <video
+          id="videoPlayer"
+          controls
+          playsinline
+          preload="none">
+        </video>
+      </div>
 
-      <p>Les diffusions officielles apparaîtront ici.</p>
+      <p>Adresse de la diffusion officielle :</p>
+
+      <input
+        class="stream-input"
+        type="url"
+        id="streamUrl"
+        placeholder="Colle ici le lien vidéo autorisé">
+
+      <button onclick="chargerFlux()">
+        ▶ LANCER LA VIDÉO
+      </button>
+
+      <br>
+
+      <button class="stop-button" onclick="arreterVideo()">
+        ⏹ ARRÊTER LA VIDÉO
+      </button>
+
+      <p>
+        Seules les adresses vidéo compatibles et autorisées
+        peuvent être lues dans ce lecteur.
+      </p>
+
     </div>
   </div>
+
+  <h3 style="margin-top:20px;">📡 NOS DIFFUSEURS</h3>
+
+  <a class="official-link green"
+     href="https://www.newworldtv.com/"
+     target="_blank"
+     rel="noopener noreferrer">
+    NEW WORLD TV
+  </a>
+
+  <a class="official-link blue"
+     href="https://www.canalplus-afrique.com/"
+     target="_blank"
+     rel="noopener noreferrer">
+    CANAL+ AFRIQUE
+  </a>
 </section>
 
 <section class="section" style="background:#10251f;text-align:center;">
@@ -297,21 +360,24 @@ footer {
   <h2>🌍 CHAMPIONNATS AFRICAINS</h2>
 
   <div class="africa-card">
-    <img src="https://commons.wikimedia.org/wiki/Special:Redirect/file/Caf_llogo.png"
-         alt="Logo CAF">
+    <img
+      src="https://commons.wikimedia.org/wiki/Special:Redirect/file/Caf_llogo.png"
+      alt="Logo CAF">
     <h3>🏆 Ligue des Champions CAF</h3>
   </div>
 
   <div class="africa-card">
-    <img src="https://commons.wikimedia.org/wiki/Special:Redirect/file/Caf_llogo.png"
-         alt="Logo CAF">
+    <img
+      src="https://commons.wikimedia.org/wiki/Special:Redirect/file/Caf_llogo.png"
+      alt="Logo CAF">
     <h3>🏆 Coupe de la Confédération CAF</h3>
   </div>
 
   <div class="africa-card">
-    <img src="https://flagcdn.com/w160/cf.png"
-         width="80"
-         alt="Drapeau centrafricain">
+    <img
+      src="https://flagcdn.com/w160/cf.png"
+      width="80"
+      alt="Drapeau centrafricain">
     <h3>🇨🇫 Championnat centrafricain</h3>
   </div>
 
@@ -368,16 +434,101 @@ footer {
   <p>Créé avec passion pour les supporters.</p>
 </footer>
 
+<script src="https://cdn.jsdelivr.net/npm/hls.js@latest"></script>
+
 <script>
+let hls = null;
+
 function allerAuLecteur() {
   document.getElementById("lecteur").scrollIntoView({
     behavior: "smooth"
   });
 }
 
-function lancerVideo(lien) {
-  document.getElementById("videoPlayer").src = lien;
+function chargerFlux() {
+  const url = document.getElementById("streamUrl").value.trim();
+  const video = document.getElementById("videoPlayer");
+  const status = document.getElementById("videoStatus");
+
+  if (!url) {
+    status.textContent = "Colle d'abord une adresse vidéo.";
+    allerAuLecteur();
+    return;
+  }
+
+  let adresse;
+
+  try {
+    adresse = new URL(url);
+  } catch (error) {
+    status.textContent = "Cette adresse n'est pas valide.";
+    return;
+  }
+
+  if (adresse.protocol !== "https:") {
+    status.textContent = "Utilise une adresse sécurisée HTTPS.";
+    return;
+  }
+
+  arreterVideo(false);
+
+  if (/\.m3u8($|\?)/i.test(adresse.href)) {
+
+    if (video.canPlayType("application/vnd.apple.mpegurl")) {
+      video.src = adresse.href;
+      video.load();
+      status.textContent = "Diffusion sélectionnée. Appuie sur lecture.";
+
+    } else if (window.Hls && Hls.isSupported()) {
+      hls = new Hls();
+      hls.loadSource(adresse.href);
+      hls.attachMedia(video);
+
+      hls.on(Hls.Events.MANIFEST_PARSED, function() {
+        status.textContent = "Diffusion prête. Appuie sur lecture.";
+      });
+
+      hls.on(Hls.Events.ERROR, function(event, data) {
+        if (data.fatal) {
+          status.textContent = "Impossible de lire cette diffusion. Vérifie le lien ou ses autorisations.";
+        }
+      });
+
+    } else {
+      status.textContent = "Ce navigateur ne prend pas en charge ce flux.";
+    }
+
+  } else if (/\.(mp4|webm)($|\?)/i.test(adresse.href)) {
+
+    video.src = adresse.href;
+    video.load();
+    status.textContent = "Vidéo chargée. Appuie sur lecture.";
+
+  } else {
+    status.textContent = "Format non reconnu. Il faut un flux HLS ou une vidéo MP4/WebM.";
+    return;
+  }
+
   allerAuLecteur();
+}
+
+function arreterVideo(changerMessage = true) {
+  const video = document.getElementById("videoPlayer");
+
+  video.pause();
+
+  if (hls) {
+    hls.destroy();
+    hls = null;
+  }
+
+  video.removeAttribute("src");
+  video.load();
+
+  if (changerMessage) {
+    document.getElementById("videoStatus").textContent =
+      "Lecture arrêtée.";
+  }
 }
 </script>
 
