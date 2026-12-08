@@ -4,72 +4,85 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-< meta  name = "theme-color"  content = "#07111f" >
-< title > EDGARD EN CONCERT ⚽ </ title >
+<meta name="theme-color" content="#07111f">
+<title>EDGARD LIVE ⚽</title>
 
-< style >
-* {{
-  box-sizing: border-box;box-sizing: border-box;
-  marge : 0 ;margin: 0;
-  marge intérieure : 0 ;padding: 0;
+<style>
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
 }
-corps { {
-  arrière-plan : #07111f ;background: #07111f;
-  couleur : blanc ;color: white;
-  police de caractères : Arial, sans-serif ;font-family: Arial, sans-serif;
+
+body {
+  background: #07111f;
+  color: white;
+  font-family: Arial, sans-serif;
 }
-en-tête { {
-  arrière-plan : #101e32 ;background: #101e32;
-  marge intérieure : 20px ;padding: 20px;
-  affichage : flexible ;display: flex;
-  justificatif-contenu : espace-entre ;justify-content: space-between;
-  aligner les éléments : centrer ;align-items: center;
-  bordure inférieure : 2px solide #16c784 ;border-bottom: 2px solid #16c784;
+
+header {
+  background: #101e32;
+  padding: 20px;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  border-bottom: 2px solid #16c784;
 }
-en-tête h1 { h1 {
-  couleur : #16c784 ;color: #16c784;
-  taille de police : 22 px ;font-size: 22px;
+
+header h1 {
+  color: #16c784;
+  font-size: 22px;
 }
-en-tête span { span {
-  couleur : blanc ;color: white;
-  taille de police : 13 px ;font-size: 13px;
+
+header span {
+  color: white;
+  font-size: 13px;
 }
+
 nav {
   display: flex;
   justify-content: space-around;
   background: #14243a;
   padding: 16px 5px;
 }
+
 nav a {
   color: white;
   text-decoration: none;
   font-size: 13px;
 }
+
 .hero {
   padding: 40px 20px;
   background: linear-gradient(135deg,#145c40,#07111f);
   text-align: center;
 }
+
 .hero h2 {
   font-size: 28px;
   margin-bottom: 12px;
 }
+
 .hero p {
   color: #d1d5db;
   line-height: 1.5;
 }
+
 .section {
   padding: 22px 16px;
 }
+
 .section h2 {
   margin-bottom: 16px;
   font-size: 20px;
 }
+
 .grid {
   display: grid;
   grid-template-columns: 1fr 1fr;
   gap: 12px;
 }
+
 .league {
   background: #14243a;
   padding: 20px 10px;
@@ -77,32 +90,94 @@ nav a {
   border-radius: 12px;
   font-weight: bold;
 }
+
 .match {
-  background: #14243a;
-  border-radius: 12px;
+  background: linear-gradient(135deg,#183b56,#10251f);
+  border: 1px solid #00c853;
+  border-radius: 15px;
   padding: 20px;
   text-align: center;
   margin-bottom: 15px;
 }
+
+.match img {
+  width: 35px;
+  vertical-align: middle;
+}
+
+.match h3 {
+  margin-bottom: 12px;
+}
+
 .live {
   color: #ff5555;
   font-weight: bold;
   margin: 10px;
 }
+
 .video {
   background: #000;
-  min-height: 190px;
   border: 1px solid #16c784;
   border-radius: 12px;
-  display: flex;
-  align-items: center;
-  justify-content: center;
   text-align: center;
   padding: 20px;
 }
+
+.video iframe {
+  width: 100%;
+  max-width: 600px;
+  height: 250px;
+  border: 0;
+  border-radius: 12px;
+  background: black;
+}
+
 .video p {
   color: #aaa;
+  margin: 12px 0;
 }
+
+.official-link {
+  display: inline-block;
+  padding: 12px 16px;
+  margin: 6px;
+  border-radius: 8px;
+  text-decoration: none;
+  font-weight: bold;
+  color: white;
+}
+
+.green {
+  background: #00c853;
+}
+
+.blue {
+  background: #1685d1;
+}
+
+.africa-card {
+  background: #183b56;
+  padding: 15px;
+  margin: 10px 0;
+  border-radius: 12px;
+  text-align: center;
+}
+
+.africa-card img {
+  max-width: 100px;
+}
+
+button {
+  background: #00c853;
+  border: none;
+  border-radius: 8px;
+  padding: 13px 20px;
+  margin-top: 12px;
+  font-weight: bold;
+  color: white;
+  cursor: pointer;
+}
+
 footer {
   background: #101e32;
   text-align: center;
@@ -110,14 +185,15 @@ footer {
   color: #aaa;
   font-size: 13px;
 }
-button {
-  background: #16c784;
-  border: none;
-  border-radius: 8px;
-  padding: 13px 20px;
-  margin-top: 12px;
-  font-weight: bold;
-  color: #07111f;
+
+@media (max-width: 400px) {
+  header h1 {
+    font-size: 18px;
+  }
+
+  nav a {
+    font-size: 11px;
+  }
 }
 </style>
 </head>
@@ -125,157 +201,185 @@ button {
 <body>
 
 <header>
-<h1>EDGARD LIVE ⚽</h1>
-<span>● FOOTBALL</span>
+  <h1>EDGARD LIVE ⚽</h1>
+  <span>● FOOTBALL</span>
 </header>
 
 <nav>
-<a href="#accueil">Accueil</a>
-<a href="#championnats">Ligues</a>
-<a href="#matchs">Matchs</a>
-<a href="#direct">Direct</a>
+  <a href="#accueil">Accueil</a>
+  <a href="#championnats">Ligues</a>
+  <a href="#matchs">Matchs</a>
+  <a href="#direct">Direct</a>
 </nav>
 
 <section class="hero" id="accueil">
-<h2>LE FOOTBALL EN DIRECT</h2>
-<p>Bienvenue sur EDGARD LIVE.<br>
-Le football en direct, partout avec toi !</p>
+  <h2>LE FOOTBALL EN DIRECT</h2>
+  <p>
+    Bienvenue sur EDGARD LIVE.<br>
+    Le football en direct, partout avec toi !
+  </p>
 </section>
 
 <section class="section" id="championnats">
-<h2>🏆 Championnats</h2>
-<div class="grid">
-<div class="league">🏴 Premier League</div>
-<div class="league">🇪🇸 Liga</div>
-<div class="league">🇫🇷 Ligue 1</div>
-<div class="league">🏆 Champions League</div>
-<div class="league">🇮🇹 Serie A</div>
-<div class="league">🇩🇪 Bundesliga</div>
-</div>
+  <h2>🏆 Championnats</h2>
+  <div class="grid">
+    <div class="league">🏴 Premier League</div>
+    <div class="league">🇪🇸 Liga</div>
+    <div class="league">🇫🇷 Ligue 1</div>
+    <div class="league">🏆 Champions League</div>
+    <div class="league">🇮🇹 Serie A</div>
+    <div class="league">🇩🇪 Bundesliga</div>
+  </div>
 </section>
 
 <section class="section" id="matchs">
-<h2>⚽ Matchs en direct</h2>
-<div class="match">
-<p class="live">● ESPACE DIRECT</p>
-<h3>Les matchs du jour</h3>
-<p>Les rencontres seront affichées ici.</p>
-</div>
+  <h2>⚽ Matchs en direct</h2>
+  <div class="match">
+    <p class="live">● ESPACE DIRECT</p>
+    <h3>Les matchs du jour</h3>
+    <p>Les rencontres seront affichées ici.</p>
+  </div>
 </section>
 
 <section class="section" id="direct">
-<h2>📺 Regarder un match</h2>
-<div class="video" id="lecteur">
-<div>
-  <p>📺 LECTEUR VIDÉO EDGARD LIVE</p>
-  <iframe
-    id="videoPlayer"
-    width="100%"
-    height="250"
-    src=""
-    allowfullscreen
-    style="border:0;border-radius:12px;background:black;">
-  </iframe>
-  <p>Choisis ton diffuseur officiel :</p>
+  <h2>📺 Regarder un match</h2>
 
-<a href="https://www.newworldtv.com/" target="_blank" rel="noopener noreferrer" style="display:inline-block;background:#00c853;color:white;padding:12px 16px;margin:6px;border-radius:8px;text-decoration:none;font-weight:bold;">
-SITE OFFICIEL NEW WORLD TV
-</a>
+  <div class="video" id="lecteur">
+    <div>
+      <p>📺 LECTEUR VIDÉO EDGARD LIVE</p>
 
-<a href="https://www.canalplus-afrique.com/" target="_blank" rel="noopener noreferrer" style="display:inline-block;background:#1685d1;color:white;padding:12px 16px;margin:6px;border-radius:8px;text-decoration:none;font-weight:bold;">
-SITE OFFICIEL CANAL+ AFRIQUE
-</a>
-  <p>Les diffusions officielles apparaîtront ici.</p>
-</div>
-</div>
+      <iframe
+        id="videoPlayer"
+        src=""
+        allowfullscreen>
+      </iframe>
+
+      <p>Choisis ton diffuseur officiel :</p>
+
+      <a class="official-link green"
+         href="https://www.newworldtv.com/"
+         target="_blank"
+         rel="noopener noreferrer">
+        SITE OFFICIEL NEW WORLD TV
+      </a>
+
+      <a class="official-link blue"
+         href="https://www.canalplus-afrique.com/"
+         target="_blank"
+         rel="noopener noreferrer">
+        SITE OFFICIEL CANAL+ AFRIQUE
+      </a>
+
+      <p>Les diffusions officielles apparaîtront ici.</p>
+    </div>
+  </div>
 </section>
 
-<footer>
-<p>© 2026 EDGARD LIVE ⚽</p>
-<p>Créé avec passion pour les supporters.</p>
-</footer>
-
-  <section style="padding:20px;text-align:center;background:#10251f;color:white;">
+<section class="section" style="background:#10251f;text-align:center;">
   <h2>📺 NOS DIFFUSEURS OFFICIELS</h2>
-  <a href="https://www.canalplus-afrique.com/" target="_blank" style="display:inline-block;padding:12px;margin:8px;background:#00c853;color:white;text-decoration:none;border-radius:8px;">CANAL+ AFRIQUE</a>
-  <a href="https://www.newworldtv.com/" target="_blank" style="display:inline-block;padding:12px;margin:8px;background:#00c853;color:white;text-decoration:none;border-radius:8px;">NEW WORLD TV</a>
+
+  <a class="official-link green"
+     href="https://www.canalplus-afrique.com/"
+     target="_blank"
+     rel="noopener noreferrer">
+    CANAL+ AFRIQUE
+  </a>
+
+  <a class="official-link green"
+     href="https://www.newworldtv.com/"
+     target="_blank"
+     rel="noopener noreferrer">
+    NEW WORLD TV
+  </a>
 </section>
-<section style="padding:20px;background:#101d2b;color:white;text-align:center;">
-  <section style="padding:20px;background:#10251f;color:white;text-align:center;">
+
+<section class="section" style="background:#101d2b;">
   <h2>🌍 CHAMPIONNATS AFRICAINS</h2>
 
-  <div style="background:#183b56;padding:15px;margin:10px;border-radius:12px;">
-    <img src="https://commons.wikimedia.org/wiki/Special:Redirect/file/Caf_llogo.png" width="100" alt="Logo CAF">
+  <div class="africa-card">
+    <img src="https://commons.wikimedia.org/wiki/Special:Redirect/file/Caf_llogo.png"
+         alt="Logo CAF">
     <h3>🏆 Ligue des Champions CAF</h3>
   </div>
 
-  <div style="background:#183b56;padding:15px;margin:10px;border-radius:12px;">
-    <img src="https://commons.wikimedia.org/wiki/Special:Redirect/file/Caf_llogo.png" width="100" alt="Logo CAF">
+  <div class="africa-card">
+    <img src="https://commons.wikimedia.org/wiki/Special:Redirect/file/Caf_llogo.png"
+         alt="Logo CAF">
     <h3>🏆 Coupe de la Confédération CAF</h3>
   </div>
 
-  <div style="background:#183b56;padding:15px;margin:10px;border-radius:12px;">
-    <img src="https://flagcdn.com/w160/cf.png" width="80" alt="Drapeau centrafricain">
+  <div class="africa-card">
+    <img src="https://flagcdn.com/w160/cf.png"
+         width="80"
+         alt="Drapeau centrafricain">
     <h3>🇨🇫 Championnat centrafricain</h3>
   </div>
 
-  <div style="background:#183b56;padding:15px;margin:10px;border-radius:12px;">
-    <div style="display:inline-block;background:#00c853;color:white;padding:15px 22px;border-radius:12px;font-size:24px;font-weight:bold;">
-🏆 CAN
-</div>
-    <h3>🌍 Coupe d'Afrique des Nations (CAN)</h3>
+  <div class="africa-card">
+    <div style="display:inline-block;background:#00c853;padding:15px 22px;border-radius:12px;font-size:24px;font-weight:bold;">
+      🏆 CAN
+    </div>
+    <h3>🌍 Coupe d'Afrique des Nations</h3>
   </div>
 </section>
+
+<section class="section">
   <h2>📅 PROGRAMME DES MATCHS</h2>
 
-  <div style="background:linear-gradient(135deg,#183b56,#10251f);padding:20px;margin:15px;border:1px solid #00c853;border-radius:15px;box-shadow:0 4px 12px rgba(0,0,0,0.3);">
-  <img src="https://upload.wikimedia.org/wikipedia/en/e/eb/Manchester_City_FC_badge.svg" width="35">
-  Manchester City
-  VS
-  <img src="https://upload.wikimedia.org/wikipedia/en/5/53/Arsenal_FC.svg" width="35">
-  Arsenal</p>
+  <div class="match">
+    <h3>⚽ Premier League</h3>
+    <p>
+      <img src="https://upload.wikimedia.org/wikipedia/en/e/eb/Manchester_City_FC_badge.svg" alt="Manchester City">
+      Manchester City VS
+      <img src="https://upload.wikimedia.org/wikipedia/en/5/53/Arsenal_FC.svg" alt="Arsenal">
+      Arsenal
+    </p>
     <p>📅 Match à venir</p>
-    <button onclick="document.getElementById('lecteur').scrollIntoView({behavior:'smooth'})" style="background:#00c853;color:white;padding:12px 20px;border:none;border-radius:8px;font-weight:bold;margin-top:10px;">
-⚽ REGARDER LE MATCH
-</button>
+    <button onclick="allerAuLecteur()">⚽ REGARDER LE MATCH</button>
   </div>
 
-  <div style="background:linear-gradient(135deg,#183b56,#10251f);padding:20px;margin:15px;border:1px solid #00c853;border-radius:15px;box-shadow:0 4px 12px rgba(0,0,0,0.3);">
+  <div class="match">
     <h3>⚽ Liga</h3>
     <p>
-  <img src="https://upload.wikimedia.org/wikipedia/en/5/56/Real_Madrid_CF.svg" width="35">
-  Real Madrid
-  VS
-  <img src="https://upload.wikimedia.org/wikipedia/en/4/47/FC_Barcelona_%28crest%29.svg" width="35">
-  FC Barcelone
-</p> </p>
+      <img src="https://upload.wikimedia.org/wikipedia/en/5/56/Real_Madrid_CF.svg" alt="Real Madrid">
+      Real Madrid VS
+      <img src="https://upload.wikimedia.org/wikipedia/en/4/47/FC_Barcelona_%28crest%29.svg" alt="FC Barcelone">
+      FC Barcelone
+    </p>
     <p>📅 Match à venir</p>
-    <button onclick="document.getElementById('lecteur').scrollIntoView({behavior:'smooth'})" style="background:#00c853;color:white;padding:12px 20px;border:none;border-radius:8px;font-weight:bold;margin-top:10px;">
-⚽ REGARDER LE MATCH
-</button>
+    <button onclick="allerAuLecteur()">⚽ REGARDER LE MATCH</button>
   </div>
 
-  <div style="background:linear-gradient(135deg,#183b56,#10251f);padding:20px;margin:15px;border:1px solid #00c853;border-radius:15px;box-shadow:0 4px 12px rgba(0,0,0,0.3);">
+  <div class="match">
     <h3>⚽ Ligue 1</h3>
     <p>
-  <img src="https://upload.wikimedia.org/wikipedia/en/a/a7/Paris_Saint-Germain_F.C..svg" width="35">
-  PSG
-  VS
-  <span style="display:inline-block;background:#1685d1;color:white;width:35px;height:35px;line-height:35px;border-radius:50%;font-weight:bold;">OM</span>
-  Marseille
-</p> </p>
+      <img src="https://upload.wikimedia.org/wikipedia/en/a/a7/Paris_Saint-Germain_F.C..svg" alt="PSG">
+      PSG VS
+      <span style="display:inline-block;background:#1685d1;width:35px;height:35px;line-height:35px;border-radius:50%;font-weight:bold;">OM</span>
+      Marseille
+    </p>
     <p>📅 Match à venir</p>
-    <button onclick="document.getElementById('lecteur').scrollIntoView({behavior:'smooth'})" style="background:#00c853;color:white;padding:12px 20px;border:none;border-radius:8px;font-weight:bold;margin-top:10px;">
-⚽ REGARDER LE MATCH
-</button>
+    <button onclick="allerAuLecteur()">⚽ REGARDER LE MATCH</button>
   </div>
-
 </section>
-</body>
-  <script>
+
+<footer>
+  <p>© 2026 EDGARD LIVE ⚽</p>
+  <p>Créé avec passion pour les supporters.</p>
+</footer>
+
+<script>
+function allerAuLecteur() {
+  document.getElementById("lecteur").scrollIntoView({
+    behavior: "smooth"
+  });
+}
+
 function lancerVideo(lien) {
   document.getElementById("videoPlayer").src = lien;
-  document.getElementById("lecteur").scrollIntoView({behavior:"smooth"});
+  allerAuLecteur();
 }
 </script>
+
+</body>
 </html>
