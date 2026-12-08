@@ -238,4 +238,10 @@ Le football en direct, partout avec toi !</p>
 
 </section>
 </body>
+  <script>
+function lancerVideo(lien) {
+  document.getElementById("videoPlayer").src = lien;
+  document.getElementById("lecteur").scrollIntoView({behavior:"smooth"});
+}
+</script>
 </html>
